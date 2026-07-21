@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facilitator's Hub — Morning, Part 2: Budget Alignment</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font Inter -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            500: '#2563eb',
+                            600: '#1d4ed8',
+                            700: '#1e40af',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        .tab-active {
+            border-bottom: 3px solid #2563eb;
+            color: #1d4ed8;
+            font-weight: 600;
+        }
+        /* Custom scrollbar for card lists */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-800">
+
+    <!-- Top Header & Navigation -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Session Badge Info -->
+                <div class="flex items-center space-x-3">
+                    <div class="bg-blue-600 text-white font-bold px-3 py-1.5 rounded-lg text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-clock"></i> 10:00 – 12:15
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-bold text-slate-900 leading-tight">Budget Alignment to the SP</h1>
+                        <p class="text-xs text-slate-500">Room: <span class="font-medium text-slate-700">Packard</span> | Facilitator: <span class="font-medium text-slate-700">Ken</span></p>
+                    </div>
+                </div>
+
+                <!-- Quick Facilitator Utilities -->
+                <div class="flex items-center space-x-3">
+                    <!-- Quick Parking Lot Counter Button -->
+                    <button onclick="toggleParkingDrawer()" class="relative bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-medium px-3.5 py-1.5 rounded-lg text-sm transition flex items-center gap-2">
+                        <i class="fa-solid fa-square-parking text-amber-600 text-base"></i>
+                        <span>Parking Lot</span>
+                        <span id="parkingLotBadge" class="bg-amber-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+                    </button>
+
+                    <!-- Presenter Prompt Quick Banner Toggle -->
+                    <button onclick="showQuickPromptsModal()" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-sm font-medium px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <span>Ground Rules</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tab Navigation Header -->
+            <nav class="flex space-x-8 border-t border-slate-100 -mb-px text-sm font-medium overflow-x-auto">
+                <button onclick="switchTab('round-robin')" id="tab-btn-round-robin" class="py-3 px-1 border-b-2 tab-active transition whitespace-nowrap flex items-center gap-2">
+                    <i class="fa-solid fa-users"></i> 1. Round-Robin (10:00–11:30)
+                </button>
+                <button onclick="switchTab('alignment')" id="tab-btn-alignment" class="py-3 px-1 border-b-2 border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300 transition whitespace-nowrap flex items-center gap-2">
+                    <i class="fa-solid fa-scale-balanced"></i> 2. Alignment Block (11:30–12:00)
+                </button>
+                <button onclick="switchTab('decisions')" id="tab-btn-decisions" class="py-3 px-1 border-b-2 border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300 transition whitespace-nowrap flex items-center gap-2">
+                    <i class="fa-solid fa-list-check"></i> 3. Decisions & Owners (12:00–12:15)
+                </button>
+                <button onclick="switchTab('whatif-wall')" id="tab-btn-whatif-wall" class="py-3 px-1 border-b-2 border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300 transition whitespace-nowrap flex items-center gap-2">
+                    <i class="fa-solid fa-lightbulb text-amber-500"></i> What-If Wall
+                </button>
+                <button onclick="switchTab('guide')" id="tab-btn-guide" class="py-3 px-1 border-b-2 border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300 transition whitespace-nowrap flex items-center gap-2">
+                    <i class="fa-solid fa-book-open"></i> Facilitator Notes
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8">
+
+        <!-- ================================================================= -->
+        <!-- TAB 1: OPERATIONS BUDGET ROUND-ROBIN (10:00 - 11:30) -->
+        <!-- ================================================================= -->
+        <section id="tab-round-robin" class="space-y-6">
+
+            <!-- Context Opener Bar -->
+            <div class="bg-blue-50/80 border border-blue-200 rounded-xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-3 text-sm">
+                <div class="flex items-start space-x-3">
+                    <i class="fa-solid fa-handshake-angle text-blue-600 text-lg mt-0.5"></i>
+                    <div>
+                        <p class="font-semibold text-blue-950">Picking up from Scott's Opener:</p>
+                        <p class="text-blue-800">Review Keep / Tweak / Question votes + FY27 milestone candidates. Keep the vibe warm, low-stakes, and protect the clock!</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-2 shrink-0">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-blue-700 bg-blue-100 px-2.5 py-1 rounded-md">15 Min / Presenter</span>
+                </div>
+            </div>
+
+            <!-- Presenter Selection Pills -->
+            <div class="bg-white p-2 rounded-xl border border-slate-200 shadow-sm flex items-center space-x-2 overflow-x-auto" id="presenterSelectorBar">
+                <!-- Dynamic Presenter Buttons generated by JS -->
+            </div>
+
+            <!-- Presenter Main Active Workspace -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+                <!-- Left Column: Visible Presenter Timer & One-Click Facilitator Tools (5 cols) -->
+                <div class="lg:col-span-5 space-y-6">
+                    
+                    <!-- Digital Timer Card -->
+                    <div class="bg-slate-900 text-white rounded-2xl p-6 shadow-md border border-slate-800 flex flex-col items-center relative overflow-hidden">
+                        
+                        <div class="w-full flex justify-between items-center text-xs text-slate-400 mb-2">
+                            <span id="currentPresenterNameTag" class="font-semibold text-blue-400 uppercase tracking-wider">MVLRI</span>
+                            <span id="timerPhaseTag" class="bg-slate-800 text-slate-300 px-2 py-0.5 rounded">Phase 1: Presentation (~8 min)</span>
+                        </div>
+
+                        <!-- Timer Display -->
+                        <div id="timerDisplay" class="text-6xl font-extrabold font-mono tracking-tight my-2 text-white">
+                            08:00
+                        </div>
+
+                        <!-- Progress Bar -->
+                        <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden mb-5">
+                            <div id="timerProgressBar" class="bg-blue-500 h-full w-full transition-all duration-300"></div>
+                        </div>
+
+                        <!-- Timer Controls -->
+                        <div class="flex items-center space-x-2 w-full">
+                            <button id="timerToggleBtn" onclick="toggleTimer()" class="flex-1 bg-blue-600 hover:bg-blue-500 text-white font-semibold py-2.5 px-4 rounded-xl transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-play" id="timerIcon"></i> <span id="timerBtnLabel">Start</span>
+                            </button>
+                            <button onclick="addMinuteTimer()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium py-2.5 px-3 rounded-xl transition text-sm">
+                                +1 Min
+                            </button>
+                            <button onclick="resetCurrentTimer()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium py-2.5 px-3 rounded-xl transition text-sm">
+                                <i class="fa-solid fa-rotate-right"></i>
+                            </button>
+                            <button onclick="switchTimerPhase()" class="bg-slate-800 hover:bg-slate-700 text-indigo-300 font-medium py-2.5 px-3 rounded-xl transition text-sm" title="Switch to Ritual Phase">
+                                Ritual (7m)
+                            </button>
+                        </div>
+
+                        <!-- One-Click Facilitator Action Triggers -->
+                        <div class="mt-6 w-full pt-4 border-t border-slate-800 grid grid-cols-2 gap-2">
+                            <button onclick="triggerCheerfullyCut()" class="bg-rose-950/60 hover:bg-rose-900/80 border border-rose-800/60 text-rose-200 text-xs font-semibold py-2 px-3 rounded-lg transition flex items-center justify-center gap-1.5 text-center">
+                                ✂️ "Cheerfully Cut"
+                            </button>
+                            <button onclick="openQuickParkModal()" class="bg-amber-950/60 hover:bg-amber-900/80 border border-amber-800/60 text-amber-200 text-xs font-semibold py-2 px-3 rounded-lg transition flex items-center justify-center gap-1.5 text-center">
+                                🅿️ "Park It!"
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 3 Ground Rules Display Card -->
+                    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                            <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+                                <i class="fa-solid fa-shield-halved text-blue-600"></i> The Ritual Ground Rules
+                            </h3>
+                            <button onclick="showReframeHelpModal()" class="text-xs bg-indigo-50 text-indigo-700 hover:bg-indigo-100 px-2 py-1 rounded font-medium transition">
+                                💡 Reframe Helper
+                            </button>
+                        </div>
+                        
+                        <ul class="text-xs text-slate-600 space-y-2.5">
+                            <li class="flex items-start gap-2">
+                                <span class="bg-blue-100 text-blue-700 font-bold px-1.5 py-0.5 rounded text-[10px] shrink-0 mt-0.5">Rule 1</span>
+                                <span>Only <strong>"Yes, and…"</strong> or <strong>"What if…"</strong> — strictly no "but" or "have you considered".</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="bg-blue-100 text-blue-700 font-bold px-1.5 py-0.5 rounded text-[10px] shrink-0 mt-0.5">Rule 2</span>
+                                <span>Questions are for <strong>curiosity, not correction</strong>. Objections go straight to the Parking Lot.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="bg-blue-100 text-blue-700 font-bold px-1.5 py-0.5 rounded text-[10px] shrink-0 mt-0.5">Rule 3</span>
+                                <span>Presenter doesn't have to answer on the spot. <em>"Great what-if, parking it"</em> is completely valid.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+
+                <!-- Right Column: Standard 3-Card Presenter Prompts & Live Ritual Logger (7 cols) -->
+                <div class="lg:col-span-7 space-y-6">
+
+                    <!-- Standard 3-Card Guidance Deck -->
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                                <span>Presenting Deck Prompts:</span>
+                                <span id="deckPresenterTitle" class="text-blue-600">MVLRI</span>
+                            </h2>
+                            <span class="text-xs bg-slate-100 text-slate-600 px-2.5 py-1 rounded-md font-mono">3 Cards · 8 Min Total</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <!-- Card 1 -->
+                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-1">
+                                <div class="flex items-center justify-between text-xs font-bold text-slate-700">
+                                    <span>1. Money Map</span>
+                                    <span class="bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded font-mono">3 Min</span>
+                                </div>
+                                <p class="text-xs text-slate-600 leading-relaxed">Operating budget in big buckets. <strong>No line items.</strong></p>
+                            </div>
+
+                            <!-- Card 2 -->
+                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-1">
+                                <div class="flex items-center justify-between text-xs font-bold text-slate-700">
+                                    <span>2. SP Tie</span>
+                                    <span class="bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded font-mono">3 Min</span>
+                                </div>
+                                <p class="text-xs text-slate-600 leading-relaxed">Which SP priority bucket serves + <strong>1 place honestly unsure</strong>.</p>
+                            </div>
+
+                            <!-- Card 3 -->
+                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-1">
+                                <div class="flex items-center justify-between text-xs font-bold text-slate-700">
+                                    <span>3. Open Question</span>
+                                    <span class="bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded font-mono">2 Min</span>
+                                </div>
+                                <p class="text-xs text-slate-600 leading-relaxed">The 1 thing they'd love the room's brains on.</p>
+                            </div>
+                        </div>
+
+                        <!-- Presenter Notes Textarea -->
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 mb-1">Ken's Presenter Quick Scribe / Notes:</label>
+                            <textarea id="presenterNotesInput" oninput="savePresenterNotes()" rows="2" placeholder="Jot brief notes during their presentation..." class="w-full text-xs p-2.5 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none bg-slate-50/50"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Ritual Live Logger Card: "Yes, And..." / "What If..." -->
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="font-bold text-slate-900 text-base">The Ritual: "Yes, And… What If?" (~7 min)</h3>
+                                <p class="text-xs text-slate-500">Capture comments from the room. Keep grammar strict!</p>
+                            </div>
+                        </div>
+
+                        <!-- Quick Add Form -->
+                        <div class="space-y-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                            <div class="flex items-center space-x-4 text-xs font-medium text-slate-700">
+                                <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                                    <input type="radio" name="ritualType" value="What if" checked class="text-blue-600 focus:ring-blue-500">
+                                    <span class="bg-amber-100 text-amber-900 px-2 py-0.5 rounded font-bold">What if…</span>
+                                </label>
+                                <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                                    <input type="radio" name="ritualType" value="Yes, and" class="text-blue-600 focus:ring-blue-500">
+                                    <span class="bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded font-bold">Yes, and…</span>
+                                </label>
+                            </div>
+
+                            <div class="flex gap-2">
+                                <input type="text" id="ritualInputText" placeholder="e.g., What if that PD bucket also counted toward the recommend-score metric?" class="flex-1 text-xs p-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                                <button onclick="submitRitualEntry()" class="bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs px-4 py-2.5 rounded-lg transition shrink-0">
+                                    Log Item
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Live Feed of Captured Items for this Presenter -->
+                        <div>
+                            <h4 class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Captured Ritual Outputs:</h4>
+                            <div id="presenterRitualFeed" class="space-y-2 max-h-56 overflow-y-auto pr-1">
+                                <!-- Dynamic feed generated by JS -->
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- TAB 2: ALIGNMENT WORKING BLOCK (11:30 - 12:00) -->
+        <!-- ================================================================= -->
+        <section id="tab-alignment" class="space-y-6 hidden">
+
+            <!-- Alignment Header Banner -->
+            <div class="bg-gradient-to-r from-slate-900 to-indigo-950 text-white p-6 rounded-2xl shadow-md">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <span class="text-xs font-bold text-indigo-400 uppercase tracking-widest">11:30–12:00 · Working Block</span>
+                        <h2 class="text-xl font-bold">"Where does our combined budget under-serve or over-serve an SP goal?"</h2>
+                        <p class="text-xs text-slate-300">Cluster live findings into two columns. The <strong>Under-Served column is gold</strong> for the afternoon reserve session.</p>
+                    </div>
+
+                    <!-- Energy Mode Working Style Switcher -->
+                    <div class="bg-slate-800/80 p-2 rounded-xl border border-slate-700/80 shrink-0 space-y-1.5">
+                        <div class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Facilitation Working Style:</div>
+                        <div class="flex gap-2">
+                            <button id="modeChattyBtn" onclick="setWorkingStyle('chatty')" class="text-xs px-3 py-1.5 rounded-lg font-medium bg-blue-600 text-white transition">
+                                💬 Chatty Floor
+                            </button>
+                            <button id="modeFlaggingBtn" onclick="setWorkingStyle('flagging')" class="text-xs px-3 py-1.5 rounded-lg font-medium bg-slate-700 text-slate-300 hover:text-white transition">
+                                🔋 Flagging Energy (2m Solo)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Strategic Plan Reference Drawer -->
+                <div class="mt-4 pt-4 border-t border-slate-800/80 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                    <div class="bg-slate-800/50 p-2.5 rounded-lg border border-slate-700">
+                        <span class="font-bold text-blue-300">Priority 1:</span> High-Impact Learning & Resources
+                    </div>
+                    <div class="bg-slate-800/50 p-2.5 rounded-lg border border-slate-700">
+                        <span class="font-bold text-emerald-300">Priority 2:</span> Strategic Partner & Member Reach
+                    </div>
+                    <div class="bg-slate-800/50 p-2.5 rounded-lg border border-slate-700">
+                        <span class="font-bold text-amber-300">Priority 3 / Accelerants:</span> Tech Infrastructure & Agility
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Add Note Form -->
+            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col md:flex-row gap-3 items-center">
+                <select id="alignmentColumnSelect" class="text-xs p-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none w-full md:w-48 font-medium">
+                    <option value="underserved">⚠️ Under-Served (Thin Budget)</option>
+                    <option value="overserved">📈 Over-Served (Spend Drifted)</option>
+                </select>
+                <input type="text" id="alignmentInputText" placeholder="e.g., Tech infrastructure budget is under-serving Priority 3 accelerant goals..." class="flex-1 text-xs p-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none w-full">
+                <button onclick="addAnimationItem()" class="w-full md:w-auto bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs px-5 py-2.5 rounded-lg transition shrink-0">
+                    Add Observation
+                </button>
+            </div>
+
+            <!-- Two Main Columns: Under-Served vs Over-Served -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <!-- Column 1: Under-Served -->
+                <div class="bg-amber-50/50 border border-amber-200 rounded-2xl p-5 space-y-4 shadow-sm">
+                    <div class="flex items-center justify-between border-b border-amber-200/80 pb-3">
+                        <div class="flex items-center space-x-2">
+                            <span class="p-2 bg-amber-100 text-amber-800 rounded-lg text-sm font-bold"><i class="fa-solid fa-triangle-exclamation"></i></span>
+                            <div>
+                                <h3 class="font-bold text-amber-950 text-base">Under-Served SP Goals</h3>
+                                <p class="text-xs text-amber-800">Thin budget behind explicit priority goal (Gold for Afternoon!)</p>
+                            </div>
+                        </div>
+                        <span id="underservedCount" class="bg-amber-200 text-amber-900 font-bold text-xs px-2.5 py-1 rounded-full">0</span>
+                    </div>
+
+                    <div id="underservedList" class="space-y-2.5 min-h-[220px]">
+                        <!-- Dynamic Cards -->
+                    </div>
+                </div>
+
+                <!-- Column 2: Over-Served -->
+                <div class="bg-slate-100/70 border border-slate-200 rounded-2xl p-5 space-y-4 shadow-sm">
+                    <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                        <div class="flex items-center space-x-2">
+                            <span class="p-2 bg-slate-200 text-slate-800 rounded-lg text-sm font-bold"><i class="fa-solid fa-chart-line-down"></i></span>
+                            <div>
+                                <h3 class="font-bold text-slate-900 text-base">Over-Served / Drifted Spend</h3>
+                                <p class="text-xs text-slate-600">Spending area drifted away from core plan priorities</p>
+                            </div>
+                        </div>
+                        <span id="overservedCount" class="bg-slate-200 text-slate-800 font-bold text-xs px-2.5 py-1 rounded-full">0</span>
+                    </div>
+
+                    <div id="overservedList" class="space-y-2.5 min-h-[220px]">
+                        <!-- Dynamic Cards -->
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- TAB 3: DECISIONS, TENSIONS & OWNERS (12:00 - 12:15) -->
+        <!-- ================================================================= -->
+        <section id="tab-decisions" class="space-y-6 hidden">
+
+            <!-- Context Banner -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <span class="text-xs font-bold text-indigo-600 uppercase tracking-widest">12:00–12:15 · Triage Block</span>
+                    <h2 class="text-xl font-bold text-slate-900">Empty the Parking Lot — Every Item Leaves with a Name!</h2>
+                    <p class="text-xs text-slate-600">Strict rule: <strong>No orphans.</strong> Every parked item or tension must be categorized with an owner.</p>
+                </div>
+                <button onclick="openQuickParkModal()" class="bg-amber-600 hover:bg-amber-700 text-white font-medium text-xs px-4 py-2.5 rounded-lg transition shrink-0 flex items-center gap-2">
+                    <i class="fa-solid fa-plus"></i> Add Item to Lot
+                </button>
+            </div>
+
+            <!-- Triage Matrix: 3 Buckets -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+                <!-- Bucket 1: Decision -->
+                <div class="bg-emerald-50/60 border border-emerald-200 rounded-2xl p-4 space-y-3">
+                    <div class="flex items-center justify-between border-b border-emerald-200 pb-2">
+                        <h3 class="font-bold text-emerald-950 text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-circle-check text-emerald-600"></i> Decision (Settle Now)
+                        </h3>
+                        <span id="countDecision" class="bg-emerald-200 text-emerald-900 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+                    </div>
+                    <div id="bucketDecision" class="space-y-2.5 min-h-[260px]">
+                        <!-- Items -->
+                    </div>
+                </div>
+
+                <!-- Bucket 2: Tension -->
+                <div class="bg-blue-50/60 border border-blue-200 rounded-2xl p-4 space-y-3">
+                    <div class="flex items-center justify-between border-b border-blue-200 pb-2">
+                        <h3 class="font-bold text-blue-950 text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-handshake-simple text-blue-600"></i> Tension (Hold for Later)
+                        </h3>
+                        <span id="countTension" class="bg-blue-200 text-blue-900 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+                    </div>
+                    <div id="bucketTension" class="space-y-2.5 min-h-[260px]">
+                        <!-- Items -->
+                    </div>
+                </div>
+
+                <!-- Bucket 3: Reserve Candidate -->
+                <div class="bg-purple-50/60 border border-purple-200 rounded-2xl p-4 space-y-3">
+                    <div class="flex items-center justify-between border-b border-purple-200 pb-2">
+                        <h3 class="font-bold text-purple-950 text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-rocket text-purple-600"></i> Reserve Candidate (Afternoon)
+                        </h3>
+                        <span id="countReserve" class="bg-purple-200 text-purple-900 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+                    </div>
+                    <div id="bucketReserve" class="space-y-2.5 min-h-[260px]">
+                        <!-- Items -->
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- TAB 4: WHAT-IF WALL (AFTERNOON HANDOFF ARTIFACT) -->
+        <!-- ================================================================= -->
+        <section id="tab-whatif-wall" class="space-y-6 hidden">
+
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-xl font-bold text-amber-950 flex items-center gap-2">
+                        <i class="fa-solid fa-lightbulb text-amber-500"></i> The What-If Wall
+                    </h2>
+                    <p class="text-xs text-amber-800 mt-1">This compiled list forms the raw handoff menu for the afternoon Reserve Conversation!</p>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <button onclick="exportWhatIfSummary()" class="bg-amber-600 hover:bg-amber-700 text-white font-medium text-xs px-4 py-2.5 rounded-lg transition flex items-center gap-2">
+                        <i class="fa-solid fa-copy"></i> Copy Handoff Summary
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filter Presenters -->
+            <div id="whatIfWallGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Dynamic cards generated by JS -->
+            </div>
+
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- TAB 5: FACILITATOR NOTES & CHEAT SHEET -->
+        <!-- ================================================================= -->
+        <section id="tab-guide" class="space-y-6 hidden">
+
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-6">
+                <div>
+                    <h2 class="text-xl font-bold text-slate-900">Ken's Facilitator Cheat Sheet & Phrasing Prompts</h2>
+                    <p class="text-xs text-slate-500">Quick references for managing room dynamics and energy.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+                    
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+                        <h3 class="font-bold text-slate-800 text-base border-b border-slate-200 pb-2">🎯 Key Objectives</h3>
+                        <ul class="list-disc list-inside space-y-1.5 text-xs text-slate-600">
+                            <li>Keep sharing low-stakes; protect presenters from defensiveness or audits.</li>
+                            <li>Ensure exact adherence to 3-card structure per presenter (~15 min total).</li>
+                            <li>Enforce grammar rule during ritual ("Yes, and..." / "What if...").</li>
+                            <li>Cluster under-served / over-served budget areas for afternoon handoff.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-indigo-50/60 p-4 rounded-xl border border-indigo-200 space-y-3">
+                        <h3 class="font-bold text-indigo-950 text-base border-b border-indigo-200 pb-2">🗣️ Verbal Reframes to Use</h3>
+                        <div class="space-y-2 text-xs text-indigo-900">
+                            <p><strong>When presenter runs long on Money Map:</strong><br><span class="text-indigo-700">"Love it — hold the rest, let's get to questions!"</span></p>
+                            <p><strong>When someone slips into judgment ("I don't think that's worth funding"):</strong><br><span class="text-indigo-700">"Grin & say: Reframe it as a what-if."</span></p>
+                            <p><strong>When a statement is wearing a question costume:</strong><br><span class="text-indigo-700">"Must end in a question mark, no 'but' in a trench coat!"</span></p>
+                            <p><strong>Closing Morning Part 2:</strong><br><span class="text-indigo-700">"That's our afternoon menu. Lunch."</span></p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- PARKING LOT DRAWER OVERLAY -->
+    <div id="parkingDrawer" class="fixed inset-y-0 right-0 w-full max-w-md bg-white shadow-2xl border-l border-slate-200 z-50 transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col">
+        <div class="p-4 bg-amber-50 border-b border-amber-200 flex items-center justify-between">
+            <div class="flex items-center space-x-2 text-amber-900 font-bold">
+                <i class="fa-solid fa-square-parking text-amber-600 text-lg"></i>
+                <span>Parking Lot Drawer</span>
+            </div>
+            <button onclick="toggleParkingDrawer()" class="text-amber-800 hover:text-amber-950 text-sm p-1">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+
+        <div class="p-4 bg-slate-50 border-b border-slate-200">
+            <div class="flex gap-2">
+                <input type="text" id="drawerParkInput" placeholder="Quick park an item..." class="flex-1 text-xs p-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-amber-500">
+                <button onclick="submitDrawerParkItem()" class="bg-amber-600 hover:bg-amber-700 text-white text-xs px-3 py-2 rounded-md font-medium">Park</button>
+            </div>
+        </div>
+
+        <div id="parkingDrawerList" class="flex-1 p-4 overflow-y-auto space-y-2">
+            <!-- Dynamic parking lot items -->
+        </div>
+
+        <div class="p-4 border-t border-slate-200 bg-white">
+            <button onclick="switchTab('decisions'); toggleParkingDrawer();" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-medium text-xs py-2.5 rounded-lg text-center transition">
+                Go to Triage & Assign Owners
+            </button>
+        </div>
+    </div>
+
+    <!-- REFRAME HELPER MODAL -->
+    <div id="reframeModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200 space-y-4">
+            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                <h3 class="font-bold text-slate-900 text-lg flex items-center gap-2">
+                    💡 Facilitator Reframe Helper
+                </h3>
+                <button onclick="closeReframeModal()" class="text-slate-400 hover:text-slate-600">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <p class="text-xs text-slate-600">If someone slips into judgment or critique, don't scold! Grin and ask them to reframe:</p>
+
+            <div class="space-y-3 text-xs">
+                <div class="bg-rose-50 p-3 rounded-lg border border-rose-200">
+                    <span class="font-bold text-rose-800">❌ Slip / Hole Poking:</span>
+                    <p class="text-rose-900 italic mt-0.5">"I don't think that PD budget line makes sense for our metrics."</p>
+                </div>
+                <div class="bg-emerald-50 p-3 rounded-lg border border-emerald-200">
+                    <span class="font-bold text-emerald-800">✅ Reframe as What-If:</span>
+                    <p class="text-emerald-900 italic mt-0.5">"What if that PD bucket was tied directly to the recommend-score metric?"</p>
+                </div>
+            </div>
+
+            <div class="pt-2 text-right">
+                <button onclick="closeReframeModal()" class="bg-blue-600 text-white font-medium text-xs px-4 py-2 rounded-lg">Got It</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- QUICK PARK MODAL -->
+    <div id="quickParkModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-4">
+            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
+                    🅿️ Park an Item / Decision
+                </h3>
+                <button onclick="closeQuickParkModal()" class="text-slate-400 hover:text-slate-600">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="space-y-3">
+                <label class="block text-xs font-semibold text-slate-700">Topic / Item to Park:</label>
+                <textarea id="modalParkTextInput" rows="3" placeholder="Describe the tension or decision that needs parking..." class="w-full text-xs p-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:outline-none"></textarea>
+            </div>
+
+            <div class="flex justify-end gap-2 pt-2">
+                <button onclick="closeQuickParkModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium text-xs px-4 py-2 rounded-lg">Cancel</button>
+                <button onclick="submitModalParkItem()" class="bg-amber-600 hover:bg-amber-700 text-white font-medium text-xs px-4 py-2 rounded-lg">Park Item</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Core Presenters List
+        const presenters = [
+            { id: 'mvlri', name: 'MVLRI', label: 'MVLRI', notes: '' },
+            { id: 'sls', name: 'SLS', label: 'SLS', notes: '' },
+            { id: 'pls', name: 'PLS', label: 'PLS', notes: '' },
+            { id: 'mktg', name: 'Marketing & Comms', label: 'Mktg & Comms', notes: '' },
+            { id: 'tech', name: 'Technology', label: 'Technology', notes: '' }
+        ];
+
+        let currentPresenterIndex = 0;
+        let activeTab = 'round-robin';
+
+        // Timer State
+        let timerDuration = 8 * 60; // default 8 min presentation
+        let timerRemaining = 8 * 60;
+        let timerInterval = null;
+        let isTimerRunning = false;
+        let currentPhase = 'presentation'; // 'presentation' or 'ritual'
+
+        // Global Application Data Store
+        let parkingLotItems = [
+            { id: 101, text: 'MVLRI vs SLS shared resource allocation for field training', owner: '', category: 'unassigned' },
+            { id: 102, text: 'Tech infrastructure migration multiyear reserve funding', owner: '', category: 'unassigned' }
+        ];
+
+        let ritualEntries = [
+            { id: 1, presenterId: 'mvlri', type: 'What if', text: 'What if that PD bucket also counted toward the recommend-score metric?' },
+            { id: 2, presenterId: 'tech', type: 'Yes, and', text: "Yes, and Tech's dashboard idea would plug straight into our CCR tracking." }
+        ];
+
+        let alignmentData = {
+            underserved: [
+                { id: 201, text: 'Technology automation budget is thin relative to SP Priority 3 accelerant goals' }
+            ],
+            overserved: [
+                { id: 202, text: 'Legacy print publication marketing spend has drifted from digital member reach focus' }
+            ]
+        };
+
+        window.onload = function() {
+            renderPresenterSelector();
+            updateCurrentPresenterDisplay();
+            renderParkingLot();
+            renderAlignmentLists();
+            renderWhatIfWall();
+        };
+
+        // Tab Switching Logic
+        function switchTab(tabId) {
+            activeTab = tabId;
+            const tabs = ['round-robin', 'alignment', 'decisions', 'whatif-wall', 'guide'];
+            tabs.forEach(t => {
+                const el = document.getElementById(`tab-${t}`);
+                const btn = document.getElementById(`tab-btn-${t}`);
+                if (t === tabId) {
+                    el.classList.remove('hidden');
+                    btn.classList.add('tab-active');
+                    btn.classList.remove('border-transparent', 'text-slate-500');
+                } else {
+                    el.classList.add('hidden');
+                    btn.classList.remove('tab-active');
+                    btn.classList.add('border-transparent', 'text-slate-500');
+                }
+            });
+
+            if (tabId === 'decisions') renderDecisionsTriage();
+            if (tabId === 'whatif-wall') renderWhatIfWall();
+        }
+
+        function renderPresenterSelector() {
+            const container = document.getElementById('presenterSelectorBar');
+            container.innerHTML = presenters.map((p, idx) => `
+                <button onclick="selectPresenter(${idx})" class="px-4 py-2 rounded-lg text-xs font-semibold transition whitespace-nowrap flex items-center gap-1.5 ${idx === currentPresenterIndex ? 'bg-blue-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+                    <span>${idx + 1}. ${p.label}</span>
+                </button>
+            `).join('');
+        }
+
+        function selectPresenter(index) {
+            currentPresenterIndex = index;
+            renderPresenterSelector();
+            updateCurrentPresenterDisplay();
+        }
+
+        function updateCurrentPresenterDisplay() {
+            const p = presenters[currentPresenterIndex];
+            document.getElementById('currentPresenterNameTag').innerText = p.name;
+            document.getElementById('deckPresenterTitle').innerText = p.name;
+            document.getElementById('presenterNotesInput').value = p.notes || '';
+            renderRitualFeed();
+            resetCurrentTimer();
+        }
+
+        function savePresenterNotes() {
+            const val = document.getElementById('presenterNotesInput').value;
+            presenters[currentPresenterIndex].notes = val;
+        }
+
+        // Timer Implementation
+        function toggleTimer() {
+            if (isTimerRunning) {
+                pauseTimer();
+            } else {
+                startTimer();
+            }
+        }
+
+        function startTimer() {
+            isTimerRunning = true;
+            document.getElementById('timerToggleBtn').classList.replace('bg-blue-600', 'bg-amber-600');
+            document.getElementById('timerToggleBtn').classList.replace('hover:bg-blue-500', 'hover:bg-amber-500');
+            document.getElementById('timerIcon').className = 'fa-solid fa-pause';
+            document.getElementById('timerBtnLabel').innerText = 'Pause';
+
+            timerInterval = setInterval(() => {
+                if (timerRemaining > 0) {
+                    timerRemaining--;
+                    updateTimerUI();
+                } else {
+                    pauseTimer();
+                    playChimeSound();
+                }
+            }, 1000);
+        }
+
+        function pauseTimer() {
+            isTimerRunning = false;
+            clearInterval(timerInterval);
+            document.getElementById('timerToggleBtn').classList.replace('bg-amber-600', 'bg-blue-600');
+            document.getElementById('timerToggleBtn').classList.replace('hover:bg-amber-500', 'hover:bg-blue-500');
+            document.getElementById('timerIcon').className = 'fa-solid fa-play';
+            document.getElementById('timerBtnLabel').innerText = 'Start';
+        }
+
+        function resetCurrentTimer() {
+            pauseTimer();
+            timerDuration = currentPhase === 'presentation' ? 8 * 60 : 7 * 60;
+            timerRemaining = timerDuration;
+            updateTimerUI();
+        }
+
+        function addMinuteTimer() {
+            timerRemaining += 60;
+            timerDuration += 60;
+            updateTimerUI();
+        }
+
+        function switchTimerPhase() {
+            pauseTimer();
+            if (currentPhase === 'presentation') {
+                currentPhase = 'ritual';
+                timerDuration = 7 * 60;
+                document.getElementById('timerPhaseTag').innerText = 'Phase 2: "Yes, And / What If" Ritual (~7 min)';
+                document.getElementById('timerPhaseTag').className = 'bg-indigo-950 text-indigo-300 border border-indigo-800 px-2 py-0.5 rounded';
+            } else {
+                currentPhase = 'presentation';
+                timerDuration = 8 * 60;
+                document.getElementById('timerPhaseTag').innerText = 'Phase 1: Presentation (~8 min)';
+                document.getElementById('timerPhaseTag').className = 'bg-slate-800 text-slate-300 px-2 py-0.5 rounded';
+            }
+            timerRemaining = timerDuration;
+            updateTimerUI();
+        }
+
+        function updateTimerUI() {
+            const mins = Math.floor(timerRemaining / 60);
+            const secs = timerRemaining % 60;
+            document.getElementById('timerDisplay').innerText = 
+                `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            
+            const pct = (timerRemaining / timerDuration) * 100;
+            document.getElementById('timerProgressBar').style.width = `${pct}%`;
+
+            if (timerRemaining < 60) {
+                document.getElementById('timerDisplay').className = 'text-6xl font-extrabold font-mono tracking-tight my-2 text-rose-400 animate-pulse';
+            } else {
+                document.getElementById('timerDisplay').className = 'text-6xl font-extrabold font-mono tracking-tight my-2 text-white';
+            }
+        }
+
+        function triggerCheerfullyCut() {
+            playChimeSound();
+            showNoticeBanner("✂️ Cheerfully Cut Prompt: 'Love it — hold the rest, let's get to questions!'");
+        }
+
+        function playChimeSound() {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(587.33, ctx.currentTime); // D5
+                gain.gain.setValueAtTime(0.1, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.2);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 1.2);
+            } catch (e) {
+                console.log("Audio not supported or allowed");
+            }
+        }
+
+        function submitRitualEntry() {
+            const input = document.getElementById('ritualInputText');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const selectedType = document.querySelector('input[name="ritualType"]:checked').value;
+            
+            ritualEntries.unshift({
+                id: Date.now(),
+                presenterId: presenters[currentPresenterIndex].id,
+                type: selectedType,
+                text: text
+            });
+
+            input.value = '';
+            renderRitualFeed();
+            renderWhatIfWall();
+        }
+
+        function renderRitualFeed() {
+            const currentPres = presenters[currentPresenterIndex].id;
+            const entries = ritualEntries.filter(e => e.presenterId === currentPres);
+            const container = document.getElementById('presenterRitualFeed');
+
+            if (entries.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-400 italic">No ritual comments logged yet for ${presenters[currentPresenterIndex].name}.</p>`;
+                return;
+            }
+
+            container.innerHTML = entries.map(e => `
+                <div class="p-2.5 rounded-lg border text-xs flex items-start justify-between gap-2 ${e.type === 'What if' ? 'bg-amber-50/70 border-amber-200 text-amber-950' : 'bg-emerald-50/70 border-emerald-200 text-emerald-950'}">
+                    <div>
+                        <span class="font-bold uppercase text-[10px] px-1.5 py-0.5 rounded ${e.type === 'What if' ? 'bg-amber-200 text-amber-900' : 'bg-emerald-200 text-emerald-900'}">${e.type}</span>
+                        <span class="ml-1">${e.text}</span>
+                    </div>
+                    <button onclick="removeRitualEntry(${e.id})" class="text-slate-400 hover:text-slate-600 text-xs shrink-0">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function removeRitualEntry(id) {
+            ritualEntries = ritualEntries.filter(e => e.id !== id);
+            renderRitualFeed();
+            renderWhatIfWall();
+        }
+
+        function toggleParkingDrawer() {
+            const drawer = document.getElementById('parkingDrawer');
+            drawer.classList.toggle('translate-x-full');
+        }
+
+        function openQuickParkModal() {
+            document.getElementById('quickParkModal').classList.remove('hidden');
+        }
+
+        function closeQuickParkModal() {
+            document.getElementById('quickParkModal').classList.add('hidden');
+        }
+
+        function submitModalParkItem() {
+            const text = document.getElementById('modalParkTextInput').value.trim();
+            if (text) {
+                addParkingItem(text);
+                document.getElementById('modalParkTextInput').value = '';
+                closeQuickParkModal();
+            }
+        }
+
+        function submitDrawerParkItem() {
+            const input = document.getElementById('drawerParkInput');
+            const text = input.value.trim();
+            if (text) {
+                addParkingItem(text);
+                input.value = '';
+            }
+        }
+
+        function addParkingItem(text) {
+            parkingLotItems.push({
+                id: Date.now(),
+                text: text,
+                owner: '',
+                category: 'unassigned'
+            });
+            renderParkingLot();
+            renderDecisionsTriage();
+        }
+
+        function renderParkingLot() {
+            const badge = document.getElementById('parkingLotBadge');
+            badge.innerText = parkingLotItems.length;
+
+            const drawerList = document.getElementById('parkingDrawerList');
+            if (parkingLotItems.length === 0) {
+                drawerList.innerHTML = `<p class="text-xs text-slate-400 italic">Parking lot is empty.</p>`;
+                return;
+            }
+
+            drawerList.innerHTML = parkingLotItems.map(item => `
+                <div class="p-2.5 bg-white border border-slate-200 rounded-lg shadow-sm text-xs space-y-1.5">
+                    <p class="text-slate-800 font-medium">${item.text}</p>
+                    <div class="flex items-center justify-between text-[11px] text-slate-500">
+                        <span>Status: <strong class="capitalize">${item.category}</strong></span>
+                        <button onclick="deleteParkingItem(${item.id})" class="text-rose-500 hover:text-rose-700">Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function deleteParkingItem(id) {
+            parkingLotItems = parkingLotItems.filter(i => i.id !== id);
+            renderParkingLot();
+            renderDecisionsTriage();
+        }
+
+        function setWorkingStyle(style) {
+            const chattyBtn = document.getElementById('modeChattyBtn');
+            const flaggingBtn = document.getElementById('modeFlaggingBtn');
+            if (style === 'chatty') {
+                chattyBtn.className = 'text-xs px-3 py-1.5 rounded-lg font-medium bg-blue-600 text-white transition';
+                flaggingBtn.className = 'text-xs px-3 py-1.5 rounded-lg font-medium bg-slate-700 text-slate-300 hover:text-white transition';
+                showNoticeBanner("Working Style: Open floor scribe mode active.");
+            } else {
+                flaggingBtn.className = 'text-xs px-3 py-1.5 rounded-lg font-medium bg-blue-600 text-white transition';
+                chattyBtn.className = 'text-xs px-3 py-1.5 rounded-lg font-medium bg-slate-700 text-slate-300 hover:text-white transition';
+                showNoticeBanner("Working Style: 2-min solo think enabled, then 1 round-the-room observation per person.");
+            }
+        }
+
+        function addAnimationItem() {
+            const col = document.getElementById('alignmentColumnSelect').value;
+            const text = document.getElementById('alignmentInputText').value.trim();
+            if (!text) return;
+
+            alignmentData[col].push({
+                id: Date.now(),
+                text: text
+            });
+
+            document.getElementById('alignmentInputText').value = '';
+            renderAlignmentLists();
+        }
+
+        function renderAlignmentLists() {
+            document.getElementById('underservedCount').innerText = alignmentData.underserved.length;
+            document.getElementById('overservedCount').innerText = alignmentData.overserved.length;
+
+            const uList = document.getElementById('underservedList');
+            uList.innerHTML = alignmentData.underserved.length === 0 ? 
+                `<p class="text-xs text-amber-700/60 italic p-3">No under-served observations recorded yet.</p>` :
+                alignmentData.underserved.map(i => `
+                    <div class="p-3 bg-white border border-amber-200 rounded-xl shadow-sm text-xs flex justify-between items-start gap-2">
+                        <span class="text-amber-950 font-medium">${i.text}</span>
+                        <button onclick="removeAlignmentItem('underserved', ${i.id})" class="text-amber-700 hover:text-amber-900 shrink-0"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                `).join('');
+
+            const oList = document.getElementById('overservedList');
+            oList.innerHTML = alignmentData.overserved.length === 0 ? 
+                `<p class="text-xs text-slate-400 italic p-3">No over-served observations recorded yet.</p>` :
+                alignmentData.overserved.map(i => `
+                    <div class="p-3 bg-white border border-slate-200 rounded-xl shadow-sm text-xs flex justify-between items-start gap-2">
+                        <span class="text-slate-800 font-medium">${i.text}</span>
+                        <button onclick="removeAlignmentItem('overserved', ${i.id})" class="text-slate-400 hover:text-slate-600 shrink-0"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                `).join('');
+        }
+
+        function removeAlignmentItem(col, id) {
+            alignmentData[col] = alignmentData[col].filter(i => i.id !== id);
+            renderAlignmentLists();
+        }
+
+        function renderDecisionsTriage() {
+            const decisions = parkingLotItems.filter(i => i.category === 'decision');
+            const tensions = parkingLotItems.filter(i => i.category === 'tension');
+            const reserves = parkingLotItems.filter(i => i.category === 'reserve');
+            const unassigned = parkingLotItems.filter(i => i.category === 'unassigned');
+
+            document.getElementById('countDecision').innerText = decisions.length;
+            document.getElementById('countTension').innerText = tensions.length;
+            document.getElementById('countReserve').innerText = reserves.length;
+
+            document.getElementById('bucketDecision').innerHTML = renderBucketHTML(decisions, 'decision', unassigned);
+            document.getElementById('bucketTension').innerHTML = renderBucketHTML(tensions, 'tension', unassigned);
+            document.getElementById('bucketReserve').innerHTML = renderBucketHTML(reserves, 'reserve', unassigned);
+        }
+
+        function renderBucketHTML(items, category, unassignedItems) {
+            let html = items.map(item => `
+                <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm space-y-2 text-xs">
+                    <p class="font-medium text-slate-800">${item.text}</p>
+                    <div class="flex items-center gap-2 pt-1 border-t border-slate-100">
+                        <span class="text-[11px] font-semibold text-slate-500 shrink-0">Owner:</span>
+                        <input type="text" value="${item.owner}" onchange="updateItemOwner(${item.id}, this.value)" placeholder="Assign owner name..." class="flex-1 text-xs p-1 border border-slate-200 rounded focus:ring-1 focus:ring-blue-500">
+                    </div>
+                </div>
+            `).join('');
+
+            // Include prompt to triage unassigned items
+            if (unassignedItems.length > 0) {
+                html += `
+                    <div class="pt-2 border-t border-dashed border-slate-300">
+                        <p class="text-[11px] text-slate-500 font-semibold mb-1">Move from Parking Lot:</p>
+                        ${unassignedItems.map(u => `
+                            <button onclick="setCategory(${u.id}, '${category}')" class="w-full text-left text-xs bg-white hover:bg-slate-50 p-2 rounded border border-slate-200 mb-1 text-slate-700 flex justify-between items-center">
+                                <span class="truncate">${u.text}</span>
+                                <i class="fa-solid fa-arrow-right text-slate-400 text-[10px]"></i>
+                            </button>
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            return html || `<p class="text-xs text-slate-400 italic">No items in this bucket.</p>`;
+        }
+
+        function setCategory(id, category) {
+            const item = parkingLotItems.find(i => i.id === id);
+            if (item) item.category = category;
+            renderDecisionsTriage();
+            renderParkingLot();
+        }
+
+        function updateItemOwner(id, ownerName) {
+            const item = parkingLotItems.find(i => i.id === id);
+            if (item) item.owner = ownerName;
+        }
+
+        function renderWhatIfWall() {
+            const whatIfs = ritualEntries.filter(e => e.type === 'What if');
+            const grid = document.getElementById('whatIfWallGrid');
+
+            if (whatIfs.length === 0) {
+                grid.innerHTML = `<div class="col-span-full p-8 text-center text-slate-400 italic">No "What If" questions logged yet. Start logging during the round-robin ritual!</div>`;
+                return;
+            }
+
+            grid.innerHTML = whatIfs.map(w => {
+                const pres = presenters.find(p => p.id === w.presenterId);
+                return `
+                    <div class="bg-white p-4 rounded-xl border border-amber-200 shadow-sm space-y-2">
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded">${pres ? pres.name : 'General'}</span>
+                            <span class="text-slate-400 text-[10px]">What-If Wall</span>
+                        </div>
+                        <p class="text-xs text-slate-800 font-medium leading-relaxed font-sans">"${w.text}"</p>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function exportWhatIfSummary() {
+            const whatIfs = ritualEntries.filter(e => e.type === 'What if');
+            if (whatIfs.length === 0) {
+                showNoticeBanner("No What-Ifs captured yet to export.");
+                return;
+            }
+
+            let text = "=== AFTERNOON MENU: WHAT-IF WALL HANDOFF ===\n\n";
+            whatIfs.forEach((w, i) => {
+                const pres = presenters.find(p => p.id === w.presenterId);
+                text += `${i+1}. [${pres ? pres.name : 'General'}] "${w.text}"\n`;
+            });
+
+            // Copy using legacy command execution for iframe safety
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            showNoticeBanner("Copied What-If Wall handoff artifact to clipboard!");
+        }
+
+        function showReframeHelpModal() {
+            document.getElementById('reframeModal').classList.remove('hidden');
+        }
+
+        function closeReframeModal() {
+            document.getElementById('reframeModal').classList.add('hidden');
+        }
+
+        function showNoticeBanner(msg) {
+            const div = document.createElement('div');
+            div.className = 'fixed bottom-4 right-4 bg-slate-900 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-2xl z-50 transition-all transform translate-y-2';
+            div.innerText = msg;
+            document.body.appendChild(div);
+            setTimeout(() => div.remove(), 3000);
+        }
+    </script>
+</body>
+</html>
